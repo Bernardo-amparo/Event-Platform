@@ -1,11 +1,56 @@
-body { margin: 0; font-family: system-ui, sans-serif; background: #f5f6f8; color: #1f2933; }
-nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: 1rem; background: #fff; }
-main { max-width: 640px; margin: 0 auto; padding: 1rem; }
-.card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
-label { display: block; margin-bottom: .75rem; }
-input, textarea { display: block; box-sizing: border-box; width: 100%; padding: .5rem; font: inherit; }
-button { padding: .5rem 1rem; margin-right: .5rem; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
-button.secundario { background: #6b7280; }
-button:disabled { opacity: .5; cursor: default; }
-.error { color: #b91c1c; }
-.ok { color: #15803d; }
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap');
+
+:root {
+  --tinta: #1e1b3a;
+  --suave: #5f5b7a;
+  --fondo: #f3f2fb;
+  --blanco: #ffffff;
+  --violeta: #5436d6;
+  --violeta-oscuro: #3f26b0;
+  --coral: #ff6b57;
+  --borde: #dedbf0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; line-height: 1.5; background: var(--fondo); color: var(--tinta); }
+
+/* Barra superior */
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding: .9rem max(1rem, calc((100% - 960px) / 2)); background: var(--tinta); color: var(--blanco); }
+nav strong { font-size: 1.5rem; margin-right: .5rem; }
+nav a { color: var(--blanco); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+nav a:hover { border-bottom-color: var(--coral); }
+nav span { margin-left: auto; color: #c9c5e8; }
+
+/* Contenido: las tarjetas se acomodan en columnas */
+main { max-width: 992px; margin: 0 auto; padding: 2rem 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1.25rem; align-items: stretch; }
+main > h2, main > p, main > form { grid-column: 1 / -1; margin: 0; }
+h2 { font-size: 1.8rem; line-height: 1.2; }
+h3 { margin: 0 0 .25rem; font-size: 1.25rem; line-height: 1.25; }
+
+/* Tarjetas con forma de boleto */
+div.card { display: flex; flex-direction: column; align-items: flex-start; background: var(--blanco); border-radius: 14px; border-top: 8px solid var(--violeta); padding: 1.25rem; }
+div.card p { margin: .25rem 0; color: var(--suave); }
+div.card button { margin: auto 0 0; align-self: stretch; }
+div.card p:last-of-type { width: 100%; padding-bottom: .9rem; margin-bottom: .9rem; border-bottom: 2px dashed var(--borde); }
+
+/* Formularios */
+form.card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: 1.5rem; }
+form.card h2 { margin: 0 0 1rem; }
+main > form.card:only-child { max-width: 400px; width: 100%; justify-self: center; margin-top: 8vh; border-top: 8px solid var(--violeta); }
+label { display: block; margin-bottom: 1rem; font-weight: 500; }
+input, textarea { display: block; width: 100%; margin-top: .35rem; padding: .65rem .75rem; font: inherit; color: inherit; border: 1px solid var(--borde); border-radius: 8px; background: #faf9ff; }
+textarea { min-height: 90px; resize: vertical; }
+main > form.card:only-child button { width: 100%; }
+
+/* Botones */
+button { font: inherit; font-weight: 700; padding: .6rem 1.2rem; margin-right: .5rem; border: 0; border-radius: 8px; background: var(--violeta); color: var(--blanco); cursor: pointer; }
+button:hover:not(:disabled) { background: var(--violeta-oscuro); }
+button.secundario { background: var(--borde); color: var(--tinta); }
+button.secundario:hover:not(:disabled) { background: #c9c5e8; }
+button:disabled { background: #b9b6c9; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+
+/* Mensajes */
+.error, .ok { padding: .7rem 1rem; border-radius: 8px; }
+p.error { background: #fdeaea; color: #a31919; }
+p.ok { background: #e4f6ea; color: #146c35; }
